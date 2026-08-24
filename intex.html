@@ -63,7 +63,7 @@
   @keyframes shimmer{to{background-position:200% center}}
 
   /* ——— Enveloppe ——— */
-  #gate-screen{position:fixed;inset:0;z-index:80;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;transition:opacity .9s ease,transform .9s ease}
+  #gate-screen{position:fixed;inset:0;z-index:80;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;transition:opacity .9s ease,transform .9s ease;cursor:pointer}
   #gate-screen.hidden{opacity:0;transform:scale(1.06);pointer-events:none}
   .gate-halo{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(60px);
     background:radial-gradient(circle,rgba(139,26,42,.55),rgba(201,168,76,.18) 55%,transparent 75%)}
@@ -216,7 +216,7 @@
     <div class="envelope-body"><span class="kiss">💌</span></div>
   </div>
   <button id="btn-open" type="button">Ouvrir ma surprise</button>
-  <p class="gate-note">( active le son pour une expérience complète 🎵 )</p>
+  <p class="gate-note">( touche l'enveloppe pour ouvrir · active le son 🎵 )</p>
 </div>
 
 <!-- ════════ ÉTAPE 3 : LE SITE ════════ -->
@@ -431,8 +431,61 @@ function mulberry32(seed){let a=seed;return function(){a|=0;a=(a+0x6d2b79f5)|0;l
 var rand=mulberry32(20260824);
 function clamp(v,min,max){return Math.min(max,Math.max(min,v))}
 
+/* ═══════════════ OUVERTURE + MUSIQUE — attaché EN PREMIER (priorité absolue) ═══════════════ */
+(function(){
+  try{
+    var audio=new Audio('fanicko.mp3');
+    audio.loop=true;audio.volume=0.85;
+    var musicBtn=document.getElementById('btn-music');
+    var player=document.getElementById('music-player');
+    var eq=document.getElementById('eq');
+    var sub=document.getElementById('music-sub');
+    var opened=false;
+
+    function openSurprise(){
+      if(opened)return;opened=true;
+      try{if(window.Confetti)window.Confetti.burst(220)}catch(e){}
+      var gate=document.getElementById('gate-screen');
+      if(gate)gate.classList.add('hidden');
+      var site=document.getElementById('site');
+      if(site)site.classList.add('visible');
+      if(player)player.classList.add('visible');
+      try{
+        var p=audio.play();
+        if(p&&p.then)p.then(function(){
+          musicBtn.textContent='❚❚';eq.style.display='flex';
+          sub.textContent='Une chanson pensée pour toi…';
+        }).catch(function(){})
+      }catch(e){}
+      window.scrollTo({top:0});
+    }
+
+    /* Tout l'écran de l'enveloppe est cliquable — l'enveloppe ET le bouton */
+    var btnOpen=document.getElementById('btn-open');
+    if(btnOpen)btnOpen.addEventListener('click',openSurprise);
+    var gateScreen=document.getElementById('gate-screen');
+    if(gateScreen)gateScreen.addEventListener('click',openSurprise);
+    window.__openSurprise=openSurprise;
+
+    musicBtn.addEventListener('click',function(){
+      if(audio.paused){
+        audio.play().then(function(){
+          musicBtn.textContent='❚❚';eq.style.display='flex';
+          sub.textContent='Une chanson pensée pour toi…';
+        }).catch(function(){
+          sub.textContent='Musique introuvable : ajoute fanicko.mp3 au dépôt ♪';
+        });
+      }else{
+        audio.pause();musicBtn.textContent='▶';eq.style.display='none';
+        sub.textContent='Pour réécouter notre chanson ♪';
+      }
+    });
+  }catch(err){try{console.error('Erreur ouverture:',err)}catch(e){}}
+})();
+
 /* ═══════════════ Fond : étoiles + particules ═══════════════ */
 (function(){
+  try{
   var stars=document.getElementById('stars-bg');
   for(var i=0;i<90;i++){
     var s=document.createElement('span');s.className='star';
@@ -447,10 +500,12 @@ function clamp(v,min,max){return Math.min(max,Math.max(min,v))}
     p.style.cssText='left:'+(rand()*100).toFixed(2)+'%;width:'+sz+';height:'+sz+';--fd:'+(8+rand()*8).toFixed(2)+'s;--fdelay:'+(rand()*12).toFixed(2)+'s';
     parts.appendChild(p);
   }
+  }catch(err){try{console.error('Erreur fond:',err)}catch(e){}}
 })();
 
 /* ═══════════════ Confettis maison ═══════════════ */
 var Confetti=(function(){
+  try{
   var canvas=document.getElementById('confetti-canvas');
   var ctx=canvas.getContext('2d');
   var pieces=[];
@@ -486,10 +541,13 @@ var Confetti=(function(){
     else{raf=null;ctx.clearRect(0,0,canvas.width,canvas.height)}
   }
   return{burst:burst};
+  }catch(err){try{console.error('Erreur confettis:',err)}catch(e){}return{burst:function(){}}}
 })();
+window.Confetti=Confetti;
 
 /* ═══════════════ GALAXIE D'AMOUR ═══════════════ */
 (function(){
+  try{
   var WORDS=[
     ["Je t'aime",34],["Ma reine",28],["Mon amour",30],["Ma princesse",26],
     ["Tu es magique",24],["Mon univers",28],["Ma lumière",26],["Mon étoile",28],
@@ -619,7 +677,7 @@ var Confetti=(function(){
     banner.style.animation='none';void banner.offsetWidth;banner.style.animation='popIn .4s both';
     clearTimeout(bannerTimer);
     bannerTimer=setTimeout(function(){banner.style.display='none'},2600);
-    if(count===TOTAL)Confetti.burst(160);
+    if(count===TOTAL){try{if(window.Confetti)window.Confetti.burst(160)}catch(e){}}
   }
 
   /* bouton continuer */
@@ -709,10 +767,12 @@ var Confetti=(function(){
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+  }catch(err){try{console.error('Erreur galaxie:',err)}catch(e){}}
 })();
 
 /* ═══════════════ VERSETS (générés) ═══════════════ */
 (function(){
+  try{
   var verses=[
     ["Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance.","Jérémie 29 : 11"],
     ["L'Éternel était avec Joseph, et il était un homme qui réussissait.","Genèse 39 : 2"],
@@ -738,56 +798,22 @@ var Confetti=(function(){
       '<span class="verse-ref">— '+v[1]+'</span>';
     grid.appendChild(fig);
   });
-})();
-
-/* ═══════════════ Musique + ouverture ═══════════════ */
-(function(){
-  var audio=new Audio('fanicko.mp3');
-  audio.loop=true;audio.volume=0.85;
-  var musicBtn=document.getElementById('btn-music');
-  var player=document.getElementById('music-player');
-  var eq=document.getElementById('eq');
-  var sub=document.getElementById('music-sub');
-
-  function toggle(){
-    if(audio.paused){
-      audio.play().then(function(){
-        musicBtn.textContent='❚❚';eq.style.display='flex';
-        sub.textContent='Une chanson pensée pour toi…';
-      }).catch(function(){
-        sub.textContent='Musique introuvable : ajoute fanicko.mp3 au dépôt ♪';
-      });
-    }else{
-      audio.pause();musicBtn.textContent='▶';eq.style.display='none';
-      sub.textContent='Pour réécouter notre chanson ♪';
-    }
-  }
-  musicBtn.addEventListener('click',toggle);
-
-  document.getElementById('btn-open').addEventListener('click',function(){
-    Confetti.burst(220);
-    var gate=document.getElementById('gate-screen');
-    gate.classList.add('hidden');
-    document.getElementById('site').classList.add('visible');
-    player.classList.add('visible');
-    audio.play().then(function(){
-      musicBtn.textContent='❚❚';eq.style.display='flex';
-      sub.textContent='Une chanson pensée pour toi…';
-    }).catch(function(){
-      /* lecture auto bloquée : le bouton flottant prendra le relais */
-    });
-    window.scrollTo({top:0});
-  });
+  }catch(err){try{console.error('Erreur versets:',err)}catch(e){}}
 })();
 
 /* ═══════════════ Apparition au défilement ═══════════════ */
 (function(){
+  try{
   var obs=new IntersectionObserver(function(entries){
     entries.forEach(function(en){
       if(en.isIntersecting){en.target.classList.add('on');obs.unobserve(en.target)}
     });
   },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+  }catch(err){
+    /* repli : tout afficher directement si l'observateur échoue */
+    try{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('on')})}catch(e){}
+  }
 })();
 </script>
 </body>
