@@ -4,24 +4,791 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Joyeux Anniversaire, Iryna ✨</title>
+<meta name="description" content="Une surprise d'amour pour Iryna — Josepha — Sitou. Poème, lettre du cœur, versets bibliques et bénédictions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
 <style>
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(160deg,#1a0a14,#2a1018); color:#fdf6e3;
-    font-family:Georgia,serif; text-align:center; }
-  .card { padding:48px 28px; border:1px solid #c9a84c66; border-radius:20px;
-    background:rgba(42,16,24,.7); max-width:520px; margin:20px; }
-  h1 { font-size:2.2rem; color:#c9a84c; margin:.2rem 0; }
-  p  { font-size:1.15rem; line-height:1.7; }
-  .gold { color:#c9a84c; }
+  :root{
+    --gold:#c9a84c; --gold-light:#e8d5a3; --gold-deep:#a8842f;
+    --crimson:#8b1a2a; --rose:#e75480; --rose-deep:#c9376e;
+    --deep:#1a0a14; --plum:#2a1018; --parchment:#fdf6e3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--deep);color:var(--parchment);font-family:'Cormorant Garamond',Georgia,serif;min-height:100vh;overflow-x:hidden}
+  .font-cinzel{font-family:'Cinzel Decorative',Georgia,serif}
+  .font-eb{font-family:'EB Garamond',Georgia,serif}
+
+  /* ——— Étoiles scintillantes ——— */
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .star{position:absolute;border-radius:50%;background:var(--gold-light);animation:twinkle var(--d,3s) var(--delay,0s) infinite alternate ease-in-out}
+  @keyframes twinkle{from{opacity:.08;transform:scale(.8)}to{opacity:.95;transform:scale(1.6)}}
+  .particles-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .particle{position:absolute;border-radius:50%;background:radial-gradient(circle,#f5e7bd,#c9a84c);opacity:0;animation:floatUp var(--fd,9s) var(--fdelay,0s) infinite ease-in-out}
+  @keyframes floatUp{0%{transform:translateY(105vh) rotate(0);opacity:0}8%{opacity:.85}85%{opacity:.35}100%{transform:translateY(-8vh) rotate(680deg);opacity:0}}
+
+  /* ——— Galaxie ——— */
+  #galaxy-screen{position:fixed;inset:0;z-index:95;background:#0b0509;transition:opacity .8s ease}
+  #galaxy-canvas{width:100%;height:100%;touch-action:none;cursor:grab}
+  #galaxy-canvas:active{cursor:grabbing}
+  .galaxy-ui{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column}
+  .galaxy-top{text-align:center;padding:calc(1.1rem + env(safe-area-inset-top)) 1.25rem 0}
+  .galaxy-eyebrow{font-family:'EB Garamond',serif;font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(232,213,163,.7);animation:fadeUp 1s .3s both}
+  .galaxy-title{font-family:'Cinzel Decorative',serif;font-size:clamp(1.4rem,4.5vw,2.4rem);margin-top:.3rem;
+    background:linear-gradient(115deg,#a8842f,#c9a84c 25%,#f5e7bd 50%,#c9a84c 75%,#a8842f);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp 1s .45s both,shimmer 6s linear infinite}
+  .galaxy-sub{font-family:'EB Garamond',serif;font-style:italic;font-size:.95rem;color:rgba(253,246,227,.7);margin-top:.4rem;animation:fadeUp 1s .6s both}
+  .galaxy-counter{display:inline-flex;align-items:center;gap:.5rem;margin-top:.85rem;padding:.35rem 1rem;border:1px solid rgba(201,168,76,.4);border-radius:999px;background:rgba(42,16,24,.6);backdrop-filter:blur(4px);animation:fadeUp 1s 1s both}
+  .galaxy-counter .heart{color:var(--rose);animation:heartbeat 2.2s infinite}
+  .galaxy-counter span{font-family:'Cinzel Decorative',serif;font-size:.7rem;letter-spacing:.12em;color:var(--gold-light)}
+  .galaxy-banner{display:inline-flex;flex-direction:column;align-items:center;margin-top:.7rem;padding:.5rem 1.3rem;border:1px solid rgba(231,84,128,.5);border-radius:1rem;background:rgba(42,16,24,.7);backdrop-filter:blur(4px);animation:popIn .4s both}
+  .galaxy-banner small{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(253,246,227,.6)}
+  .galaxy-banner b{font-family:'Cinzel Decorative',serif;font-size:1.05rem;color:var(--gold-light);font-weight:400}
+  .galaxy-bottom{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:.9rem;padding-bottom:calc(1.4rem + env(safe-area-inset-bottom))}
+  .galaxy-hint{font-family:'EB Garamond',serif;font-style:italic;font-size:.8rem;color:rgba(253,246,227,.6);text-align:center;padding:0 1.5rem;animation:fadeUp 1s 1.4s both;transition:opacity .5s}
+  #btn-continue{pointer-events:auto;cursor:pointer;min-height:44px;padding:.8rem 2.5rem;border-radius:999px;
+    border:1px solid rgba(231,84,128,.8);background:linear-gradient(to right,#c9376e,#f06da0,#c9376e);background-size:200% auto;
+    font-family:'Cinzel Decorative',serif;font-size:.85rem;font-weight:700;letter-spacing:.2em;color:#1a0a14;text-transform:uppercase;
+    transition:all .5s;opacity:0;transform:translateY(24px)}
+  #btn-continue.show{opacity:1;transform:translateY(0);transition:opacity .7s,transform .7s,box-shadow .5s,background-position .5s}
+  #btn-continue:hover{background-position:right center;box-shadow:0 0 44px rgba(231,84,128,.6)}
+  .galaxy-zoom{position:absolute;right:.8rem;bottom:calc(1.4rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.5rem;opacity:0;animation:fadeUp 1s 1.6s forwards}
+  .galaxy-zoom button{pointer-events:auto;cursor:pointer;width:40px;height:40px;border-radius:50%;border:1px solid rgba(231,84,128,.8);
+    background:linear-gradient(135deg,#f06da0,#c9376e);color:#1a0a14;font-size:1.1rem;font-weight:700;
+    box-shadow:0 4px 18px rgba(231,84,128,.35);transition:box-shadow .3s}
+  .galaxy-zoom button:hover{box-shadow:0 0 24px rgba(231,84,128,.6)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+  @keyframes shimmer{to{background-position:200% center}}
+
+  /* ——— Enveloppe ——— */
+  #gate-screen{position:fixed;inset:0;z-index:80;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;transition:opacity .9s ease,transform .9s ease}
+  #gate-screen.hidden{opacity:0;transform:scale(1.06);pointer-events:none}
+  .gate-halo{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(60px);
+    background:radial-gradient(circle,rgba(139,26,42,.55),rgba(201,168,76,.18) 55%,transparent 75%)}
+  .gate-eyebrow{font-family:'EB Garamond',serif;font-size:.8rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(232,213,163,.8);margin-bottom:.7rem;position:relative}
+  .gate-title{font-family:'Cinzel Decorative',serif;font-size:clamp(1.5rem,5vw,2rem);color:var(--parchment);margin-bottom:2rem;position:relative}
+  .gate-title .gold-text{background:linear-gradient(115deg,#a8842f,#c9a84c 25%,#f5e7bd 50%,#c9a84c 75%,#a8842f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+  .envelope{position:relative;margin-bottom:2.2rem;animation:envelopeFloat 4.5s ease-in-out infinite}
+  .envelope-ring{position:absolute;inset:0;border-radius:1rem;border:1px solid rgba(201,168,76,.4);animation:ringExpand 2.4s ease-out infinite}
+  .envelope-body{position:relative;width:190px;height:130px;border-radius:1rem;border:1px solid rgba(201,168,76,.7);
+    background:linear-gradient(135deg,#3a1a26,#2a1018);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 25px rgba(201,168,76,.28),0 0 70px rgba(201,168,76,.14)}
+  .envelope-body .kiss{font-size:2.6rem;animation:heartbeat 2.2s infinite;display:inline-block}
+  #btn-open{cursor:pointer;min-height:44px;padding:.8rem 2.5rem;border-radius:999px;border:1px solid rgba(201,168,76,.7);
+    background:linear-gradient(to right,#a8842f,#c9a84c,#a8842f);background-size:200% auto;
+    font-family:'Cinzel Decorative',serif;font-size:.85rem;letter-spacing:.25em;color:#1a0a14;text-transform:uppercase;transition:all .5s}
+  #btn-open:hover{background-position:right center;box-shadow:0 0 40px rgba(201,168,76,.5)}
+  .gate-note{font-family:'EB Garamond',serif;font-style:italic;font-size:.85rem;color:rgba(253,246,227,.6);margin-top:1.4rem}
+  @keyframes envelopeFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+  @keyframes ringExpand{0%{transform:scale(.9);opacity:.55}100%{transform:scale(1.65);opacity:0}}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.12)}48%{transform:scale(1)}}
+
+  /* ——— Lecteur musique ——— */
+  #music-player{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:70;width:min(92vw,420px);
+    display:flex;align-items:center;gap:.75rem;padding:.55rem 1rem;border-radius:1rem;border:1px solid rgba(201,168,76,.45);
+    background:rgba(42,16,24,.85);backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.55);
+    opacity:0;pointer-events:none;transition:opacity .7s}
+  #music-player.visible{opacity:1;pointer-events:auto}
+  #btn-music{flex-shrink:0;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,168,76,.6);cursor:pointer;
+    background:linear-gradient(135deg,#a8842f,#c9a84c);color:#1a0a14;font-size:1rem;transition:transform .3s}
+  #btn-music:hover{transform:scale(1.05)}
+  .music-info{flex:1;min-width:0}
+  .music-title{font-family:'Cinzel Decorative',serif;font-size:.78rem;color:var(--gold-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .music-sub{font-family:'EB Garamond',serif;font-style:italic;font-size:.72rem;color:rgba(253,246,227,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eq{display:flex;align-items:flex-end;gap:3px;height:22px;flex-shrink:0}
+  .eq span{width:3px;border-radius:99px;background:linear-gradient(to top,#a8842f,#f5e7bd);animation:eqBounce .9s ease-in-out infinite}
+  .eq span:nth-child(1){animation-delay:0s}.eq span:nth-child(2){animation-delay:.18s}.eq span:nth-child(3){animation-delay:.36s}
+  .eq span:nth-child(4){animation-delay:.1s}.eq span:nth-child(5){animation-delay:.27s}
+  @keyframes eqBounce{0%,100%{height:22%}50%{height:100%}}
+
+  /* ——— Sections ——— */
+  main{position:relative;z-index:10;opacity:0;transition:opacity 1.2s}
+  main.visible{opacity:1}
+  .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 1.25rem 7rem;position:relative}
+  .hero-eyebrow{font-family:'EB Garamond',serif;font-size:.75rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(232,213,163,.8);margin-bottom:1rem}
+  .hero-h2{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(1.4rem,4vw,1.9rem);color:rgba(253,246,227,.85)}
+  .hero-h1{font-family:'Cinzel Decorative',serif;font-size:clamp(3rem,12vw,5.5rem);line-height:1.1;margin:.3rem 0;
+    background:linear-gradient(115deg,#a8842f,#c9a84c 25%,#f5e7bd 50%,#c9a84c 75%,#a8842f);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+  .hero-names{display:flex;align-items:center;gap:.8rem;justify-content:center}
+  .hero-names::before,.hero-names::after{content:"";height:1px;width:3.5rem;background:linear-gradient(to right,transparent,rgba(201,168,76,.7))}
+  .hero-names::after{background:linear-gradient(to left,transparent,rgba(201,168,76,.7))}
+  .hero-names span{font-family:'Cinzel Decorative',serif;font-size:.8rem;letter-spacing:.3em;color:rgba(232,213,163,.9)}
+  .photos{position:relative;display:flex;align-items:flex-end;justify-content:center;margin-top:2.5rem}
+  .photos-frame{position:absolute;inset:-1rem;border-radius:1.8rem;border:1px solid rgba(201,168,76,.35)}
+  .polaroid{width:46%;max-width:240px;background:#2a1018;border:2px solid rgba(201,168,76,.7);border-radius:1.3rem;padding:6px;position:relative}
+  .polaroid img{width:100%;height:250px;object-fit:cover;border-radius:.9rem;display:block}
+  .polaroid.left{transform:rotate(-3deg);z-index:2;animation:slideLeft 1s 1.2s both;box-shadow:0 0 25px rgba(231,84,128,.25),0 0 70px rgba(231,84,128,.12)}
+  .polaroid.right{transform:rotate(3deg);margin-left:-1.2rem;animation:slideRight 1s 1.45s both;box-shadow:0 0 25px rgba(201,168,76,.28),0 0 70px rgba(201,168,76,.14)}
+  .photos-heart{position:absolute;top:-1rem;left:50%;transform:translateX(-50%);z-index:3;font-size:1.8rem;animation:heartbeat 2.2s infinite;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+  .photo-fallback{width:100%;height:250px;border-radius:.9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;
+    background:linear-gradient(160deg,#3a1a26,#2a1018);color:rgba(232,213,163,.7);font-family:'EB Garamond',serif;font-style:italic}
+  @keyframes slideLeft{from{opacity:0;transform:translateX(-40px) rotate(-9deg)}to{opacity:1;transform:translateX(0) rotate(-3deg)}}
+  @keyframes slideRight{from{opacity:0;transform:translateX(40px) rotate(9deg)}to{opacity:1;transform:translateX(0) rotate(3deg)}}
+  .hero-caption{font-family:'EB Garamond',serif;font-style:italic;font-size:1.05rem;line-height:1.7;color:rgba(253,246,227,.85);margin-top:1.8rem}
+  .hero-caption b{color:var(--gold-light);font-weight:400}
+
+  section.block{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:3.5rem 1.25rem}
+  .eyebrow{text-align:center;font-family:'EB Garamond',serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(232,213,163,.75);margin-bottom:.8rem}
+  h2.title{text-align:center;font-family:'Cinzel Decorative',serif;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.35;color:var(--parchment);margin-bottom:1rem}
+  .gold-word{background:linear-gradient(115deg,#a8842f,#c9a84c 25%,#f5e7bd 50%,#c9a84c 75%,#a8842f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-bottom:2rem}
+  .ornament::before,.ornament::after{content:"";height:1px;width:3.5rem;background:linear-gradient(to right,transparent,rgba(201,168,76,.7))}
+  .ornament::after{background:linear-gradient(to left,transparent,rgba(201,168,76,.7))}
+  .ornament i{color:var(--gold);font-style:normal}
+  .ornament em{color:rgba(232,213,163,.7);font-style:normal}
+  .card{border:1px solid rgba(201,168,76,.3);border-radius:1.2rem;background:rgba(42,16,24,.6);padding:2rem;position:relative}
+  .card .kiss-top{position:absolute;top:-1.3rem;left:50%;transform:translateX(-50%);font-size:1.6rem;animation:heartbeat 2.2s infinite}
+  .card p{font-size:1.1rem;line-height:1.75;color:rgba(253,246,227,.9);margin-bottom:1.1rem}
+  .card p:last-child{margin-bottom:0}
+  .card .signature{text-align:right;font-family:'EB Garamond',serif;font-style:italic;color:rgba(232,213,163,.9);margin-top:1.5rem}
+  .strong{color:var(--gold-light);font-weight:600}
+  .intro-note{font-family:'EB Garamond',serif;font-style:italic;text-align:center;font-size:1.05rem;line-height:1.7;color:rgba(253,246,227,.8);margin-bottom:2rem}
+  .verse-ref{font-family:'Cinzel Decorative',serif;font-size:.75rem;letter-spacing:.1em;color:var(--gold-light);text-align:right;display:block;margin-top:.6rem}
+  .poem-card{border:1px solid rgba(201,168,76,.25);border-radius:1.2rem;background:linear-gradient(to bottom,rgba(42,16,24,.7),rgba(26,10,20,.7));padding:2rem}
+  .poem-card .stanza{text-align:center;margin-bottom:1.4rem}
+  .poem-card .stanza p{font-family:'EB Garamond',serif;font-size:1.1rem;line-height:1.75;color:rgba(253,246,227,.9)}
+  .poem-card .sep{text-align:center;color:rgba(201,168,76,.6);margin:1.2rem 0}
+  .poem-card .signature{text-align:center;font-family:'EB Garamond',serif;font-style:italic;color:rgba(232,213,163,.9);margin-top:1.8rem}
+  .grid-2{display:grid;gap:1.1rem}
+  @media(min-width:640px){.grid-2{grid-template-columns:1fr 1fr}}
+  .mini-card{border:1px solid rgba(201,168,76,.25);border-radius:1rem;background:rgba(42,16,24,.55);padding:1.3rem;transition:border-color .5s}
+  .mini-card:hover{border-color:rgba(201,168,76,.55)}
+  .mini-card h3{font-family:'Cinzel Decorative',serif;font-size:.95rem;color:var(--gold-light);margin-bottom:.5rem;display:flex;align-items:center;gap:.6rem}
+  .mini-card .verse-tag{font-family:'EB Garamond',serif;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(231,84,128,.9);margin-bottom:.5rem}
+  .mini-card p{font-size:1.05rem;line-height:1.7;color:rgba(253,246,227,.85)}
+  .decrees{border:1px solid rgba(231,84,128,.35);border-radius:1.2rem;background:linear-gradient(to bottom,rgba(139,26,42,.25),rgba(26,10,20,.7));padding:2rem}
+  .decrees h3{text-align:center;font-family:'Cinzel Decororative',serif;color:var(--gold-light);font-size:1.1rem;margin-bottom:.7rem}
+  .decree{border:1px solid rgba(201,168,76,.25);border-radius:.9rem;background:rgba(26,10,20,.5);padding:1.2rem;margin-bottom:1rem}
+  .decree p{font-size:1.1rem;line-height:1.7;color:rgba(253,246,227,.95)}
+  .decree small{display:block;font-family:'EB Garamond',serif;font-style:italic;font-size:.85rem;color:rgba(232,213,163,.8);margin-top:.4rem}
+  .amen{text-align:center;font-family:'Cinzel Decorative',serif;font-size:1.05rem;margin-top:2rem;
+    background:linear-gradient(115deg,#a8842f,#c9a84c 25%,#f5e7bd 50%,#c9a84c 75%,#a8842f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+  ul.wishes{list-style:none}
+  ul.wishes li{font-size:1.1rem;line-height:1.7;color:rgba(253,246,227,.9);margin-bottom:.9rem;padding-left:1.6rem;position:relative}
+  ul.wishes li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+  footer{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:2.5rem 1.25rem 8rem;text-align:center}
+  footer .for-line{font-family:'Cinzel Decorative',serif;font-size:.95rem;line-height:1.7;color:rgba(253,246,227,.85)}
+  footer .love-line{font-family:'EB Garamond',serif;font-style:italic;font-size:1.05rem;color:rgba(232,213,163,.85);margin-top:.7rem}
+  footer .big-heart{font-size:1.7rem;color:var(--rose);animation:heartbeat 2.2s infinite;display:inline-block;margin-top:1.2rem}
+  footer .credit{font-family:'EB Garamond',serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(253,246,227,.4);margin-top:1.5rem}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.on{opacity:1;transform:translateY(0)}
 </style>
 </head>
 <body>
-  <div class="card">
-    <p>✦ En ce jour béni ✦</p>
-    <h1>Joyeux Anniversaire</h1>
-    <h1 class="gold">Iryna · Josepha · Sitou</h1>
-    <p>Que ta destinée se manifeste, ma reine.<br>
-    Je t'aime — aujourd'hui, demain, pour toujours. ❤️</p>
+
+<!-- Étoiles & particules de fond -->
+<div class="stars" id="stars-bg"></div>
+<div class="particles-bg" id="particles-bg"></div>
+
+<!-- ════════ ÉTAPE 1 : GALAXIE D'AMOUR ════════ -->
+<div id="galaxy-screen">
+  <canvas id="galaxy-canvas" aria-label="Galaxie d'amour interactive : glisse pour explorer les mots doux"></canvas>
+  <div class="galaxy-ui">
+    <div class="galaxy-top">
+      <p class="galaxy-eyebrow">✦ Bienvenue dans ✦</p>
+      <h1 class="galaxy-title">Ma Galaxie d'Amour</h1>
+      <p class="galaxy-sub">Chaque étoile porte un mot pensé pour toi, Iryna</p>
+      <div class="galaxy-counter"><span class="heart">♥</span><span id="word-count">0 / 28 mots doux découverts</span></div>
+      <div class="galaxy-banner" id="word-banner" style="display:none"><small>✨ Nouveau mot ✨</small><b id="word-banner-text"></b></div>
+    </div>
+    <div class="galaxy-bottom">
+      <p class="galaxy-hint" id="galaxy-hint">Glisse pour faire tourner la galaxie · pince ou molette pour t'approcher · trouve les mots qui passent devant le cœur ♥</p>
+      <button id="btn-continue" type="button">Continuer →</button>
+    </div>
+    <div class="galaxy-zoom">
+      <button id="zoom-in" type="button" aria-label="Zoomer">+</button>
+      <button id="zoom-out" type="button" aria-label="Dézoomer">−</button>
+    </div>
   </div>
+</div>
+
+<!-- ════════ ÉTAPE 2 : L'ENVELOPPE SCELLÉE ════════ -->
+<div id="gate-screen">
+  <div class="gate-halo"></div>
+  <p class="gate-eyebrow">✦ Une surprise t'attend ✦</p>
+  <h1 class="gate-title">Pour <span class="gold-text">Iryna</span></h1>
+  <div class="envelope">
+    <div class="envelope-ring"></div>
+    <div class="envelope-body"><span class="kiss">💌</span></div>
+  </div>
+  <button id="btn-open" type="button">Ouvrir ma surprise</button>
+  <p class="gate-note">( active le son pour une expérience complète 🎵 )</p>
+</div>
+
+<!-- ════════ ÉTAPE 3 : LE SITE ════════ -->
+<main id="site">
+
+  <header class="hero">
+    <p class="hero-eyebrow">✦ En ce jour béni ✦</p>
+    <h2 class="hero-h2">Joyeux Anniversaire</h2>
+    <h1 class="hero-h1">Iryna</h1>
+    <div class="hero-names"><span>IRYNA · JOSEPHA · SITOU</span></div>
+
+    <div class="photos">
+      <div class="photos-frame"></div>
+      <div class="polaroid left">
+        <img src="photo-1.jpg" alt="Iryna m'envoie un baiser" onerror="this.outerHTML='&lt;div class=\'photo-fallback\'&gt;&lt;span style=\'font-size:2.2rem\'&gt;😘&lt;/span&gt;Ajoute ta photo ici : photo-1.jpg&lt;/div&gt;'">
+      </div>
+      <div class="polaroid right">
+        <img src="photo-2.jpg" alt="Iryna et moi, un précieux souvenir" onerror="this.outerHTML='&lt;div class=\'photo-fallback\'&gt;&lt;span style=\'font-size:2.2rem\'&gt;💑&lt;/span&gt;Ajoute ta photo ici : photo-2.jpg&lt;/div&gt;'">
+      </div>
+      <span class="photos-heart">❤️</span>
+    </div>
+
+    <p class="hero-caption">Regarde comme on va bien ensemble…<br><b>J'imagine déjà comme nos enfants seront mignons 😍</b></p>
+  </header>
+
+  <!-- LETTRE -->
+  <section class="block reveal">
+    <p class="eyebrow">✦ Lettre du Cœur ✦</p>
+    <h2 class="title">Ma Iryna, ma reine, <span class="gold-word">mon trésor</span></h2>
+    <div class="ornament"><i>✦</i><em>♥</em><i>✦</i></div>
+    <div class="card">
+      <span class="kiss-top">💌</span>
+      <p>Il est minuit passé — l'heure où le monde dort, mais où mon cœur, lui, veille pour toi. En ce jour que le ciel a choisi pour te voir naître, je prends ma plume, non pas pour te souhaiter un simple anniversaire, mais pour te dire ce que les mots ordinaires ne peuvent pas contenir : tu es extraordinaire.</p>
+      <p>Cela fait bientôt trois ans que nos chemins se sont croisés. Trois ans. Et depuis six mois, je te connais de plus près — et plus je m'approche de toi, plus je découvre la profondeur de ton âme. Tu es de ces rencontres que Dieu place sur la route d'un homme pour lui rappeler que la bonté, la douceur et la grâce existent encore.</p>
+      <p>Tu représentes pour moi bien plus que tu ne l'imagines. Tu es ma paix dans le bruit du monde, mon sourire dans les jours gris, ma preuve vivante que la faveur de Dieu a un visage. Ton cœur est un refuge, ta présence une bénédiction, ton existence un poème que je ne me lasse jamais de lire.</p>
+      <p>Je t'aime, Iryna. Je t'aime d'un amour qui respecte, qui protège, qui espère et qui croit. Je t'aime aujourd'hui, je t'aimerai demain, et tous les jours que Dieu m'accordera à tes côtés. Joyeux anniversaire, ma reine. Ce jour est le tien — et cette page aussi.</p>
+      <p class="signature">— De la part de celui qui t'aime en silence et en vérité 💛</p>
+    </div>
+  </section>
+
+  <!-- POÈME 1 -->
+  <section class="block reveal">
+    <p class="eyebrow">✦ Premier Poème ✦</p>
+    <h2 class="title">Ode à la Femme <span class="gold-word">aux Trois Noms</span></h2>
+    <div class="ornament"><i>✦</i><em>♥</em><i>✦</i></div>
+    <div class="poem-card">
+      <div class="stanza">
+        <p>Elle porte trois noms, et chacun raconte un mystère :</p>
+        <p>Iryna, la paix descendue sur les eaux agitées ;</p>
+        <p>Josepha, la rêveuse au manteau tissé d'étoiles ;</p>
+        <p>Sitou, la douceur de la terre, l'âme du pays.</p>
+      </div>
+      <p class="sep">✦</p>
+      <div class="stanza">
+        <p>Trois noms pour une seule lumière,</p>
+        <p>trois portes pour un même sanctuaire.</p>
+        <p>Qui la croit connaître n'a encore rien vu :</p>
+        <p>elle est plus profonde que la mer,</p>
+        <p>plus haute que les rêves qu'elle porte.</p>
+      </div>
+      <p class="sep">✦</p>
+      <div class="stanza">
+        <p>Elle n'a pas besoin de couronne pour être reine —</p>
+        <p>son port de tête suffit, son sourire suffit,</p>
+        <p>et son silence même est une mélodie</p>
+        <p>que les anges reprennent en chœur.</p>
+      </div>
+      <p class="sep">✦</p>
+      <div class="stanza">
+        <p>Trois ans que je la connais, six mois que je la découvre,</p>
+        <p>et chaque jour meurt de ne pas suffire</p>
+        <p>à épuiser la grâce qu'elle déverse.</p>
+        <p>Joyeux anniversaire, ô femme aux trois noms :</p>
+        <p>le ciel t'a comptée parmi ses plus belles étoiles.</p>
+      </div>
+      <p class="signature">— Pour Iryna, Josepha, Sitou — en ce jour de fête 🌹</p>
+    </div>
+  </section>
+
+  <!-- BEAUTÉ -->
+  <section class="block reveal">
+    <p class="eyebrow">✦ Compliments du Cœur ✦</p>
+    <h2 class="title">Ta Beauté <span class="gold-word">Insondable</span></h2>
+    <div class="ornament"><i>✦</i><em>♥</em><i>✦</i></div>
+    <p class="intro-note">« Insondable » — parce qu'aucun regard humain ne peut en atteindre le fond.</p>
+    <div class="grid-2">
+      <div class="mini-card"><h3>👑 Une beauté qui impose le respect</h3><p>Ta beauté ne se contemple pas seulement — elle se respecte. Elle est faite de grâce, de dignité et d'une lumière que le temps ne peut pas éteindre.</p></div>
+      <div class="mini-card"><h3>✨ Un sourire qui désarme</h3><p>Ton sourire vaut plus que mille feux d'artifice. Il éclaire une pièce entière en une seconde.</p></div>
+      <div class="mini-card"><h3>🌙 Des yeux qui parlent</h3><p>Tes yeux racontent ce que ta bouche ne dit pas : une âme noble, une sensibilité profonde, une paix qui rassure.</p></div>
+      <div class="mini-card"><h3>🌹 Une couronne tressée par les anges</h3><p>Tes tresses encadrent ton visage comme une couronne — chaque mèche murmure : ici passe une reine.</p></div>
+      <div class="mini-card"><h3>🕊️ Une beauté intérieure sans fond</h3><p>Ta plus grande beauté est celle de ton cœur : patient, fidèle, généreux, insondable comme la grâce qui t'a façonnée.</p></div>
+      <div class="mini-card"><h3>💫 Insondable, dis-tu ? Oui.</h3><p>Insondable comme la mer, comme le ciel, comme l'amour de Dieu. Plus on te regarde, plus on découvre.</p></div>
+    </div>
+  </section>
+
+  <!-- JOSEPHA -->
+  <section class="block reveal">
+    <p class="eyebrow">✦ L'Inspiration de ton Nom ✦</p>
+    <h2 class="title">Josepha — <span class="gold-word">le Nom porté par les Rêves</span></h2>
+    <div class="ornament"><i>✦</i><em>♥</em><i>✦</i></div>
+    <div class="card" style="margin-bottom:2rem">
+      <p>Josepha. Ton nom n'est pas un hasard — les noms que Dieu laisse gravés sur une vie sont toujours des prophéties. Josepha est la forme féminine de <span class="strong">Joseph</span> — <em>« Yossef » : celui que Dieu ajoute, celui qu'Il fait croître.</em></p>
+      <p>Dans les Écritures, Joseph était le fils aimé de Jacob, le rêveur à la tunique bigarrée, vendu par envie, éprouvé dans la fosse et en prison — puis élevé en un jour au rang de gouverneur de l'Égypte. La Bible dit de lui : « <span class="strong">L'Éternel était avec Joseph, et il était un homme qui réussissait</span> » (Genèse 39 : 2). Et en la Vierge Marie, Dieu choisit encore un Joseph — « un homme juste ».</p>
+      <p>Toi, Josepha, tu portes cet héritage : celui des femmes qui rêvent avec Dieu, qui restent pures dans l'épreuve, qui pardonnent, et dont la destinée finit toujours par éclater au grand jour.</p>
+    </div>
+    <div class="grid-2">
+      <div class="mini-card"><h3>🌟 La Rêveuse</h3><p class="verse-tag">✝ Genèse 37 : 5-9</p><p>Comme Joseph, tu portes en toi des rêves plus grands que tes nuits. Les rêves que Dieu donne, il les accomplit.</p></div>
+      <div class="mini-card"><h3>🛡️ La Pure et l'Intègre</h3><p class="verse-tag">✝ Genèse 39 : 8-9</p><p>Joseph refusa le mal. Toi aussi, tu marches avec une intégrité que Dieu honore.</p></div>
+      <div class="mini-card"><h3>🔥 La Persévérante</h3><p class="verse-tag">✝ Psaumes 105 : 17-19</p><p>« Jusqu'au temps où arriva sa parole, la parole de l'Éternel l'éprouvait. » La femme Josepha est éprouvée avant d'être établie.</p></div>
+      <div class="mini-card"><h3>👑 La Destinée qui se manifeste</h3><p class="verse-tag">✝ Genèse 41 : 41</p><p>Du cachot au palais en un seul jour. Ce que Dieu a écrit sur toi, rien ne peut l'effacer.</p></div>
+      <div class="mini-card"><h3>🕊️ Celle qui pardonne et qui sauve</h3><p class="verse-tag">✝ Genèse 50 : 20</p><p>« Vous aviez médité de me faire du mal : Dieu l'a changé en bien. » Ton cœur saura transformer les blessures en bénédictions.</p></div>
+      <div class="mini-card"><h3>✨ La Juste</h3><p class="verse-tag">✝ Matthieu 1 : 19</p><p>L'autre Joseph, époux de Marie, était « un homme juste ». La femme Josepha marche dans la justice.</p></div>
+    </div>
+  </section>
+
+  <!-- VERSETS -->
+  <section class="block reveal">
+    <p class="eyebrow">✦ Paroles du Seigneur pour toi ✦</p>
+    <h2 class="title">Car le Christ te connaît <span class="gold-word">par ton nom</span></h2>
+    <div class="ornament"><i>✦</i><em>♥</em><i>✦</i></div>
+    <p class="intro-note">Josepha, avant même que ta mère te portât dans son ventre, Dieu t'avait choisie. Ces versets, je te les offre comme des promesses vivantes :</p>
+    <div class="grid-2" id="verses-grid"></div>
+  </section>
+
+  <!-- BÉNÉDICTIONS -->
+  <section class="block reveal">
+    <p class="eyebrow">✦ Vœux, Déclarations & Décrets ✦</p>
+    <h2 class="title">Que ta destinée <span class="gold-word">se manifeste</span></h2>
+    <div class="ornament"><i>✦</i><em>♥</em><i>✦</i></div>
+    <div class="card" style="margin-bottom:2.2rem">
+      <h3 style="font-family:'Cinzel Decorative',serif;text-align:center;color:var(--gold-light);margin-bottom:1.2rem;font-size:1.05rem">🎂 Mes Vœux les plus sincères</h3>
+      <ul class="wishes">
+        <li>Une santé de fer, et un corps, une âme et un esprit gardés en parfaite paix.</li>
+        <li>Des joies simples chaque jour : un sourire sincère, une bonne nouvelle inattendue, une paix profonde.</li>
+        <li>Des portes qui s'ouvrent au bon moment — ni trop tôt, ni trop tard : le temps parfait de Dieu.</li>
+        <li>Des amis fidèles, des protections invisibles, et des grâces renouvelées chaque matin.</li>
+      </ul>
+    </div>
+    <div class="decrees">
+      <h3 style="font-family:'Cinzel Decorative',serif;text-align:center;color:var(--gold-light);margin-bottom:.7rem;font-size:1.1rem">🙏 Déclarations & Décrets sur ta vie</h3>
+      <p class="intro-note" style="margin-bottom:1.6rem">Car la mort et la vie sont au pouvoir de la langue (Proverbes 18 : 21) — alors je déclare la vie sur toi :</p>
+      <div class="decree"><p>✦ Je déclare que cette nouvelle année de ta vie est le commencement de la manifestation de ta destinée.</p><small>— Psaumes 105 : 19 — la parole de l'Éternel arrive à son temps</small></div>
+      <div class="decree"><p>✦ Je décrète sur toi la faveur de Dieu : que rien de ce qui t'est destiné ne te soit refusé, et que tu empruntes la voie qu'il faut pour atteindre tout ce qu'Il a préparé pour toi.</p><small>— Jérémie 29 : 11 — un avenir et une espérance</small></div>
+      <div class="decree"><p>✦ Je déclare que les bénédictions prévues pour toi avant la fondation du monde se déversent dès aujourd'hui sur ta vie, sans retenue ni retard.</p><small>— Éphésiens 1 : 3 — bénie de toute bénédiction spirituelle</small></div>
+      <div class="decree"><p>✦ Je décrète que chaque piège se transforme en échelle, chaque fosse en palais, et chaque larme en semence de moisson — car Dieu change le mal en bien.</p><small>— Genèse 50 : 20 — Dieu l'a changé en bien</small></div>
+      <div class="decree"><p>✦ Je déclare que tu grandis comme Joseph : de gloire en gloire, et que ton nom sera prononcé avec honneur là où on t'a sous-estimée.</p><small>— Genèse 41 : 41 — établie sur ce qui t'a fait pleurer</small></div>
+      <div class="decree"><p>✦ Je décrète la paix (Iryna), l'augmentation (Josepha) et la douceur (Sitou) sur tous les jours de ta vie. Ta destinée se manifeste — dès maintenant.</p><small>— Nombres 6 : 26 — l'Éternel te donnera la paix</small></div>
+      <p class="amen">Amen. Qu'il en soit ainsi. ✨</p>
+    </div>
+  </section>
+
+  <!-- POÈME FINAL -->
+  <section class="block reveal">
+    <p class="eyebrow">✦ Poème Final ✦</p>
+    <h2 class="title">À toi qui as choisi <span class="gold-word">de briller</span></h2>
+    <div class="ornament"><i>✦</i><em>♥</em><i>✦</i></div>
+    <div class="poem-card">
+      <div class="stanza">
+        <p>Si jamais tu doutes — ne doute pas.</p>
+        <p>Mais si jamais tu oublies qui tu es,</p>
+        <p>relis ces mots, Josepha ma reine, et souviens-toi :</p>
+      </div>
+      <p class="sep">✦</p>
+      <div class="stanza">
+        <p>Tu es la femme qui porte en elle des rêves</p>
+        <p>plus grands que toutes ses nuits.</p>
+        <p>Tu es Iryna — la paix qui apaise les tempêtes.</p>
+        <p>Tu es Josepha — celle que Dieu fait croître.</p>
+        <p>Tu es Sitou — la douceur qui adoucit les cœurs.</p>
+      </div>
+      <p class="sep">✦</p>
+      <div class="stanza">
+        <p>Comme Joseph, tes rêves te mèneront du puits au palais.</p>
+        <p>Ce que le mal a voulu briser,</p>
+        <p>Dieu le changera en bien sous tes propres yeux.</p>
+      </div>
+      <p class="sep">✦</p>
+      <div class="stanza">
+        <p>Que ta destinée se manifeste, ma bien-aimée.</p>
+        <p>Joyeux anniversaire, Iryna. Josepha. Sitou.</p>
+        <p>Je t'aime — aujourd'hui, demain, pour toujours.</p>
+      </div>
+      <p class="signature">— Avec amour, admiration et foi, pour toujours 🌹</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ornament"><i>✦</i><em>♥</em><i>✦</i></div>
+    <p class="for-line">Pour Iryna — en ce jour où le ciel a souri à la terre</p>
+    <p class="love-line">Avec tout mon amour • Pour toujours ❤️</p>
+    <span class="big-heart">♥</span>
+    <p class="credit">Fait avec amour — à minuit douze, pendant que le monde dormait</p>
+  </footer>
+</main>
+
+<!-- Lecteur musique -->
+<div id="music-player">
+  <button id="btn-music" type="button" aria-label="Lire ou mettre en pause la musique">▶</button>
+  <div class="music-info">
+    <div class="music-title">Fanicko — Pour Toi</div>
+    <div class="music-sub" id="music-sub">Pour réécouter notre chanson ♪</div>
+  </div>
+  <div class="eq" id="eq" style="display:none"><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+
+<!-- Confettis (libre de droits, no dependencies) -->
+<canvas id="confetti-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:99"></canvas>
+
+<script>
+/* ═══════════════ Utilitaires ═══════════════ */
+function mulberry32(seed){let a=seed;return function(){a|=0;a=(a+0x6d2b79f5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+var rand=mulberry32(20260824);
+function clamp(v,min,max){return Math.min(max,Math.max(min,v))}
+
+/* ═══════════════ Fond : étoiles + particules ═══════════════ */
+(function(){
+  var stars=document.getElementById('stars-bg');
+  for(var i=0;i<90;i++){
+    var s=document.createElement('span');s.className='star';
+    var size=(1+rand()*2).toFixed(2)+'px';
+    s.style.cssText='top:'+(rand()*100).toFixed(2)+'%;left:'+(rand()*100).toFixed(2)+'%;width:'+size+';height:'+size+';--d:'+(2+rand()*3.5).toFixed(2)+'s;--delay:'+(rand()*4).toFixed(2)+'s';
+    stars.appendChild(s);
+  }
+  var parts=document.getElementById('particles-bg');
+  for(var j=0;j<26;j++){
+    var p=document.createElement('span');p.className='particle';
+    var sz=(2.5+rand()*3).toFixed(2)+'px';
+    p.style.cssText='left:'+(rand()*100).toFixed(2)+'%;width:'+sz+';height:'+sz+';--fd:'+(8+rand()*8).toFixed(2)+'s;--fdelay:'+(rand()*12).toFixed(2)+'s';
+    parts.appendChild(p);
+  }
+})();
+
+/* ═══════════════ Confettis maison ═══════════════ */
+var Confetti=(function(){
+  var canvas=document.getElementById('confetti-canvas');
+  var ctx=canvas.getContext('2d');
+  var pieces=[];
+  var colors=['#c9a84c','#e8d5a3','#e75480','#8b1a2a','#fdf6e3'];
+  var raf=null;
+  function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+  resize();addEventListener('resize',resize);
+  function burst(n){
+    for(var i=0;i<n;i++){
+      pieces.push({
+        x:innerWidth*(0.15+Math.random()*0.7),
+        y:innerHeight*0.55,
+        vx:(Math.random()-0.5)*14,
+        vy:-(6+Math.random()*10),
+        w:6+Math.random()*7,h:4+Math.random()*5,
+        rot:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.3,
+        color:colors[Math.floor(Math.random()*colors.length)],
+        life:1
+      });
+    }
+    if(!raf)loop();
+  }
+  function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces=pieces.filter(function(p){return p.life>0&&p.y<innerHeight+40});
+    pieces.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=0.32;p.rot+=p.vr;p.life-=0.004;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+      ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+    });
+    if(pieces.length){raf=requestAnimationFrame(loop)}
+    else{raf=null;ctx.clearRect(0,0,canvas.width,canvas.height)}
+  }
+  return{burst:burst};
+})();
+
+/* ═══════════════ GALAXIE D'AMOUR ═══════════════ */
+(function(){
+  var WORDS=[
+    ["Je t'aime",34],["Ma reine",28],["Mon amour",30],["Ma princesse",26],
+    ["Tu es magique",24],["Mon univers",28],["Ma lumière",26],["Mon étoile",28],
+    ["Ma paix",30],["Ma douceur",26],["Toi & Moi",32],["Pour toujours",28],
+    ["Ma grâce",26],["Femme de Dieu",26],["Iryna ♥",36],["Josepha",30],
+    ["Sitou",30],["Ma joie",26],["Mon sourire",24],["Mon trésor",28],
+    ["Douce comme le miel",22],["Étoile du matin",24],["Ma destinée",28],
+    ["Bénie des cieux",24],["Unique",30],["Aimée infiniment",26],
+    ["Mon cœur t'appartient",22],["Joyeux anniversaire",28]
+  ];
+  var TOTAL=WORDS.length;
+  var discovered={};
+  var count=0;
+
+  var canvas=document.getElementById('galaxy-canvas');
+  var ctx=canvas.getContext('2d');
+  var cam={yaw:-0.35,pitch:0.3,dist:innerWidth<560?1080:950,distTarget:innerWidth<560?1080:950};
+  var focal=600,w=0,h=0;
+  var grande=Math.min(innerWidth,innerHeight)<560;
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* étoiles de fond écran */
+  var bgStars=[];var r2=mulberry32(999);
+  for(var i=0;i<130;i++)bgStars.push({x:r2(),y:r2(),size:.5+r2()*1.4,phase:r2()*6.28,speed:.5+r2()*1.5});
+
+  /* particules galaxie */
+  var GALAXY_R=520;
+  var N= reduced?700:(grande?1300:2000);
+  var gRand=mulberry32(777);
+  var particles=[];
+  for(var i=0;i<N;i++){
+    var halo=gRand()<0.1;
+    var t=Math.pow(gRand(),0.62);
+    var radius=40+t*(GALAXY_R-40);
+    var arm=i%3;
+    var angle=halo?gRand()*6.28:arm*2.094+t*4.1+(gRand()-0.5)*0.55;
+    var spread=34*Math.exp(-radius/260)+5;
+    var colorT=clamp((radius-60)/(GALAXY_R-60),0,1);
+    var pick=gRand(),color;
+    if(colorT<0.3){color=pick<0.6?'255,246,230':'245,231,189'}
+    else if(colorT<0.62){color=pick<0.7?'232,213,163':'201,168,76'}
+    else{color=pick<0.45?'231,84,128':(pick<0.8?'201,168,76':'255,246,230')}
+    particles.push({radius:radius,angle:angle,speed:(reduced?0.05:0.12)*Math.sqrt(180/(radius+80)),
+      y:(gRand()-0.5)*2*spread,size:gRand()<0.08?2.8+gRand()*1.6:1.1+gRand()*1.6,
+      color:color,tw:gRand()*6.28,tws:0.6+gRand()*2});
+  }
+  /* cœur */
+  var HS=3.6,heartP=[];
+  for(var i=0;i<230;i++){
+    var t=gRand()*6.28,u=Math.pow(gRand(),0.55);
+    var hx=16*Math.pow(Math.sin(t),3);
+    var hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+    var pick=gRand();
+    heartP.push({x:(hx*u+(gRand()-0.5)*1.4)*HS,y:(hy*u+(gRand()-0.5)*1.4)*HS,z:(gRand()-0.5)*14,
+      size:1.4+gRand()*1.8,color:pick<0.55?'245,231,189':(pick<0.8?'231,84,128':'255,246,230'),phase:gRand()*6.28});
+  }
+  /* mots */
+  var wordOrbits=WORDS.map(function(w,idx){
+    return{text:w[0],size:w[1],radius:175+(idx/TOTAL)*355+(gRand()-0.5)*36,
+      angle:gRand()*6.28,speed:0.045+gRand()*0.055,tilt:(gRand()-0.5)*1.15,
+      color:idx%3===0?'231,84,128':(idx%3===1?'245,231,189':'253,246,227')};
+  });
+
+  function resize(){
+    var dpr=Math.min(devicePixelRatio||1,2);
+    w=canvas.clientWidth;h=canvas.clientHeight;
+    canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    focal=Math.min(w,h)*1.35;
+  }
+  resize();addEventListener('resize',resize);
+
+  function project(x,y,z){
+    var cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw);
+    var x1=x*cy-z*sy,z1=x*sy+z*cy;
+    var cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+    var y1=y*cp-z1*sp,z2=y*sp+z1*cp;
+    var zc=z2+cam.dist;
+    if(zc<=40)return null;
+    var sc=focal/zc;
+    return{sx:w/2+x1*sc,sy:h/2+y1*sc,scale:sc,zc:zc};
+  }
+
+  /* interactions */
+  var pointers=new Map(),pinchDist=0;
+  canvas.addEventListener('pointerdown',function(e){
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===2){var ps=[...pointers.values()];pinchDist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)}
+    hideHint();
+  });
+  canvas.addEventListener('pointermove',function(e){
+    var prev=pointers.get(e.pointerId);if(!prev)return;
+    var cur={x:e.clientX,y:e.clientY};pointers.set(e.pointerId,cur);
+    if(pointers.size===1){
+      cam.yaw-=(cur.x-prev.x)*0.005;
+      cam.pitch=clamp(cam.pitch-(cur.y-prev.y)*0.0035,-0.7,0.7);
+    }else if(pointers.size===2){
+      var ps=[...pointers.values()];
+      var d=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+      if(pinchDist>0&&d>0)cam.distTarget=clamp(cam.distTarget*(pinchDist/d),430,1600);
+      pinchDist=d;
+    }
+  });
+  function up(e){pointers.delete(e.pointerId);if(pointers.size<2)pinchDist=0}
+  canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+  canvas.addEventListener('wheel',function(e){e.preventDefault();cam.distTarget=clamp(cam.distTarget*(1+e.deltaY*0.0009),430,1600);hideHint()},{passive:false});
+  document.getElementById('zoom-in').addEventListener('click',function(){cam.distTarget=clamp(cam.distTarget-130,430,1600);hideHint()});
+  document.getElementById('zoom-out').addEventListener('click',function(){cam.distTarget=clamp(cam.distTarget+130,430,1600)});
+
+  var hintHidden=false;
+  function hideHint(){
+    if(hintHidden)return;hintHidden=true;
+    var hint=document.getElementById('galaxy-hint');
+    if(hint)hint.style.opacity='0';
+  }
+
+  /* bannière découverte */
+  var bannerTimer=null;
+  function registerDiscovery(text){
+    if(discovered[text])return;
+    discovered[text]=true;count++;
+    document.getElementById('word-count').textContent=count+' / '+TOTAL+' mots doux découverts';
+    var banner=document.getElementById('word-banner');
+    document.getElementById('word-banner-text').textContent='« '+text+' »';
+    banner.style.display='inline-flex';
+    banner.style.animation='none';void banner.offsetWidth;banner.style.animation='popIn .4s both';
+    clearTimeout(bannerTimer);
+    bannerTimer=setTimeout(function(){banner.style.display='none'},2600);
+    if(count===TOTAL)Confetti.burst(160);
+  }
+
+  /* bouton continuer */
+  var galaxyDone=false;
+  setTimeout(function(){document.getElementById('btn-continue').classList.add('show')},4000);
+  document.getElementById('btn-continue').addEventListener('click',function(){
+    var screen=document.getElementById('galaxy-screen');
+    screen.style.opacity='0';
+    setTimeout(function(){screen.style.display='none';galaxyDone=true},800);
+  });
+
+  /* boucle */
+  var last=performance.now();
+  function frame(now){
+    var dt=Math.min((now-last)/1000,0.05);last=now;
+    var time=now/1000;
+    if(pointers.size===0)cam.yaw+=(reduced?0.012:0.05)*dt;
+    cam.dist+=(cam.distTarget-cam.dist)*Math.min(1,dt*6);
+
+    ctx.globalCompositeOperation='source-over';
+    var bg=ctx.createRadialGradient(w/2,h*0.46,0,w/2,h*0.46,Math.max(w,h)*0.75);
+    bg.addColorStop(0,'#22101c');bg.addColorStop(0.5,'#140a11');bg.addColorStop(1,'#0b0509');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+
+    for(var i=0;i<bgStars.length;i++){
+      var s=bgStars[i];
+      var a=0.25+0.5*(0.5+0.5*Math.sin(time*s.speed+s.phase));
+      ctx.fillStyle='rgba(255,246,230,'+(a*0.6)+')';
+      ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.size,0,6.28);ctx.fill();
+    }
+
+    ctx.globalCompositeOperation='lighter';
+    /* halo noyau */
+    var core=project(0,0,0);
+    if(core){
+      var pulse=1+(reduced?0:0.1*Math.sin(time*1.4));
+      var r1=Math.max(50,150*core.scale*pulse);
+      var g1=ctx.createRadialGradient(core.sx,core.sy,0,core.sx,core.sy,r1);
+      g1.addColorStop(0,'rgba(231,84,128,0.14)');g1.addColorStop(0.45,'rgba(201,168,76,0.1)');g1.addColorStop(1,'rgba(201,168,76,0)');
+      ctx.fillStyle=g1;ctx.beginPath();ctx.arc(core.sx,core.sy,r1,0,6.28);ctx.fill();
+    }
+    /* particules galaxie */
+    for(var i=0;i<particles.length;i++){
+      var p=particles[i];p.angle+=p.speed*dt;
+      var pr=project(Math.cos(p.angle)*p.radius,p.y,Math.sin(p.angle)*p.radius);
+      if(!pr)continue;
+      var a=(0.35+0.65*(0.5+0.5*Math.sin(time*p.tws+p.tw)))*clamp(1.25-(pr.zc-(cam.dist-480))/1200,0.12,0.95);
+      ctx.fillStyle='rgba('+p.color+','+a+')';
+      ctx.beginPath();ctx.arc(pr.sx,pr.sy,Math.max(0.4,p.size*pr.scale),0,6.28);ctx.fill();
+    }
+    /* cœur */
+    var hb=1+(reduced?0:0.07*Math.sin(time*1.9));
+    for(var i=0;i<heartP.length;i++){
+      var hp=heartP[i];
+      var bob=reduced?0:Math.sin(time*1.2+hp.phase)*1.8;
+      var pr=project(hp.x*hb,hp.y*hb+bob,hp.z);
+      if(!pr)continue;
+      var a=(0.45+0.55*(0.5+0.5*Math.sin(time*2+hp.phase)))*clamp(1.3-(pr.zc-(cam.dist-200))/900,0.2,1);
+      ctx.fillStyle='rgba('+hp.color+','+(a*0.9)+')';
+      ctx.beginPath();ctx.arc(pr.sx,pr.sy,Math.max(0.6,hp.size*pr.scale),0,6.28);ctx.fill();
+    }
+    /* mots */
+    ctx.globalCompositeOperation='source-over';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    var drawList=[];
+    for(var i=0;i<wordOrbits.length;i++){
+      var o=wordOrbits[i];o.angle+=o.speed*dt;
+      var wx=Math.cos(o.angle)*o.radius,wz=Math.sin(o.angle)*o.radius;
+      var ct=Math.cos(o.tilt),st=Math.sin(o.tilt);
+      var pr=project(wx,-wz*st,wz*ct);
+      if(pr)drawList.push({o:o,pr:pr});
+    }
+    drawList.sort(function(a,b){return b.pr.zc-a.pr.zc});
+    for(var i=0;i<drawList.length;i++){
+      var d=drawList[i],o=d.o,pr=d.pr;
+      var fontPx=clamp(o.size*pr.scale,11,42);
+      var alpha=clamp(1.15-(pr.zc-(cam.dist-430))/1100,0.22,1);
+      ctx.font='600 '+fontPx+"px 'Cormorant Garamond',Georgia,serif";
+      ctx.shadowColor='rgba('+o.color+',0.85)';ctx.shadowBlur=14;
+      ctx.fillStyle=discovered[o.text]?'rgba('+o.color+','+alpha+')':'rgba(253,246,227,'+alpha+')';
+      ctx.fillText(o.text,pr.sx,pr.sy);
+      ctx.shadowBlur=0;
+      if(!discovered[o.text]&&Math.abs(pr.sx-w/2)<w*0.26&&Math.abs(pr.sy-h/2)<h*0.24&&pr.zc<cam.dist-60){
+        registerDiscovery(o.text);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ═══════════════ VERSETS (générés) ═══════════════ */
+(function(){
+  var verses=[
+    ["Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance.","Jérémie 29 : 11"],
+    ["L'Éternel était avec Joseph, et il était un homme qui réussissait.","Genèse 39 : 2"],
+    ["Jusqu'au temps où arriva sa parole, la parole de l'Éternel l'éprouvait.","Psaumes 105 : 19"],
+    ["Vous aviez médité de me faire du mal : Dieu l'a changé en bien, pour sauver la vie à un peuple nombreux.","Genèse 50 : 20"],
+    ["Une femme forte, qui la trouvera ? Elle a bien plus de valeur que les perles.","Proverbes 31 : 10"],
+    ["Elle est revêtue de force et de dignité, et elle rit des jours à venir.","Proverbes 31 : 25"],
+    ["Sois forte et aie bon courage ! Car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras.","Josué 1 : 9"],
+    ["Car tu es précieuse à mes yeux, tu as du prix, et je t'aime.","Ésaïe 43 : 4"],
+    ["Mais ceux qui se confient en l'Éternel renouvellent leur force. Ils prennent le vol comme les aigles.","Ésaïe 40 : 31"],
+    ["Je puis tout par celui qui me fortifie.","Philippiens 4 : 13"],
+    ["Je te loue de ce que je suis une créature si merveilleuse. Tes œuvres sont admirables.","Psaumes 139 : 14"],
+    ["Recommande ton sort à l'Éternel, mets ta confiance en lui, et il agira.","Psaumes 37 : 5"],
+    ["Nous savons que toutes choses concourent au bien de ceux qui aiment Dieu.","Romains 8 : 28"],
+    ["L'Éternel te bénira et te gardera ; il fera resplendir sa face sur toi et te donnera la paix.","Nombres 6 : 24-26"]
+  ];
+  var grid=document.getElementById('verses-grid');
+  verses.forEach(function(v){
+    var fig=document.createElement('figure');
+    fig.className='mini-card';
+    fig.innerHTML='<p style="text-align:center;color:rgba(201,168,76,.7);margin-bottom:.4rem">✝</p>'+
+      '<p style="font-family:\'EB Garamond\',serif">« '+v[0]+' »</p>'+
+      '<span class="verse-ref">— '+v[1]+'</span>';
+    grid.appendChild(fig);
+  });
+})();
+
+/* ═══════════════ Musique + ouverture ═══════════════ */
+(function(){
+  var audio=new Audio('fanicko.mp3');
+  audio.loop=true;audio.volume=0.85;
+  var musicBtn=document.getElementById('btn-music');
+  var player=document.getElementById('music-player');
+  var eq=document.getElementById('eq');
+  var sub=document.getElementById('music-sub');
+
+  function toggle(){
+    if(audio.paused){
+      audio.play().then(function(){
+        musicBtn.textContent='❚❚';eq.style.display='flex';
+        sub.textContent='Une chanson pensée pour toi…';
+      }).catch(function(){
+        sub.textContent='Musique introuvable : ajoute fanicko.mp3 au dépôt ♪';
+      });
+    }else{
+      audio.pause();musicBtn.textContent='▶';eq.style.display='none';
+      sub.textContent='Pour réécouter notre chanson ♪';
+    }
+  }
+  musicBtn.addEventListener('click',toggle);
+
+  document.getElementById('btn-open').addEventListener('click',function(){
+    Confetti.burst(220);
+    var gate=document.getElementById('gate-screen');
+    gate.classList.add('hidden');
+    document.getElementById('site').classList.add('visible');
+    player.classList.add('visible');
+    audio.play().then(function(){
+      musicBtn.textContent='❚❚';eq.style.display='flex';
+      sub.textContent='Une chanson pensée pour toi…';
+    }).catch(function(){
+      /* lecture auto bloquée : le bouton flottant prendra le relais */
+    });
+    window.scrollTo({top:0});
+  });
+})();
+
+/* ═══════════════ Apparition au défilement ═══════════════ */
+(function(){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('on');obs.unobserve(en.target)}
+    });
+  },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script>
 </body>
 </html>
